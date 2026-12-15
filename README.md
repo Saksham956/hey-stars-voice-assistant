@@ -1,9 +1,24 @@
-# STARS — Windows Hey Jarvis voice assistant
+# STARS / Hey Jarvis
 
 A Windows Python voice assistant with local wake detection, speech recognition,
 spoken replies, a desktop status panel, and an optional Gemini fallback for
 questions about the screen. The current launcher uses the **Hey Jarvis** wake
 model; the project name does not change the phrase a model recognizes.
+
+## What to try
+
+After [Windows setup](#windows-setup), start in [local-only mode](#run-local-commands-first). Say **Hey Jarvis**, wait for the cue, and ask **“What time is it?”**. Wake the assistant again during a spoken reply to try interruption. These steps use the local speech pipeline and an ordinary Windows command.
+
+## Architecture
+
+```text
+Microphone -> openWakeWord + Silero VAD -> Vosk streaming recognition
+  -> local command router -> Windows action or spoken response
+  -> optional Gemini fallback for unmatched requests
+Response -> Kokoro speech output + Tk status panel
+```
+
+[`hey_stars.py`](hey_stars.py) owns capture, inference and audio playback. [`local_commands.py`](local_commands.py) routes local intents. [`stars_panel.py`](stars_panel.py) renders status and transcripts. A wake interruption advances a generation counter so older queued turns and replies can be discarded.
 
 ## Implemented features
 
@@ -125,5 +140,5 @@ Virtual environments, downloaded models, databases, runtime usage, logs,
 recordings, screenshots, verification bundles and old backup copies are omitted.
 The original local installation is preserved separately.
 
-No open-source license is assigned in this initial private import. A license
+No open-source license is assigned in this repository. A license
 should be selected by the owner after reviewing authorship and third-party terms.
